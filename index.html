@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1632756501993801');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1632756501993801&ev=PageView&noscript=1"/></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ola Digital | Le football en direct, sans rien manquer</title>
@@ -385,7 +386,7 @@ document.addEventListener("keydown",e=>{
 /* Formulaire WhatsApp */
 const nom=$("#nom"), pay=$("#pay"), go=$("#go"), err=$("#err");
 let started=false;
-document.addEventListener("click",e=>{const b=e.target.closest("[data-cta]");if(!b)return;source=b.dataset.cta;track("cta_click",{source,href:b.href});if(b.href===CHECKOUT)track("InitiateCheckout",{source})});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cta]");if(!b)return;source=b.dataset.cta;track("cta_click",{source,href:b.href});if(b.href===CHECKOUT&&window.fbq)fbq("track","InitiateCheckout",{value:3000,currency:"XOF",content_name:"footgankpo"})});
 const msg=()=>["Bonjour Ola Digital !","",`Je suis intéressé(e) par votre offre football à ${PRIX}.`,"","Voici mes informations :","",`Nom : ${nom.value.trim()}`,"",`Comment je souhaite payer : ${pay.value.trim()}`,"","Je souhaite obtenir davantage d'informations pour finaliser ma souscription.","","Merci !"].join("\n");
 const valid=()=>nom.value.trim().length>=2&&pay.value.trim().length>=2;
 const sync=()=>{go.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg())}`;document.querySelectorAll("#chips button").forEach(c=>c.classList.toggle("sel",c.textContent===pay.value.trim()))};
